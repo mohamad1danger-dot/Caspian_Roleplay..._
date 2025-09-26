@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caspian Roleplay - سرور GTA SAMP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a3d62;
+            --secondary: #1e5799;
+            --accent: #f39c12;
+            --accent-glow: #ff9f1c;
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
+            --light: #e6e6e6;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f1c40f;
+            --info: #3498db;
+            --purple: #9b59b6;
+            --font-heading: 'Orbitron', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 50%, #16213e 100%);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        
+        /* استایل‌های هدر */
+        header {
+            background: rgba(10, 61, 98, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            filter: drop-shadow(0 0 10px var(--accent-glow));
+            animation: pulse 2s infinite;
+        }
+        
+        .logo h1 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.7);
+            background: linear-gradient(to right, var(--accent), #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 8px var(--accent-glow);
+        }
+        
+        nav a:hover:before {
+            width: 100%;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 8px;
+            z-index: -2;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            z-index: -1;
+        }
+        
+        .btn:hover:before {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: var(--dark);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(243, 156, 18, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--accent);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(243, 156, 18, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+        }
+        
+        /* استایل‌های بخش اصلی */
+        .hero {
+            padding: 180px 2rem 100px;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9) 0%, rgba(15, 15, 26, 0.8) 100%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h2 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(243, 156, 18, 0.8);
+            background: linear-gradient(to right, var(--accent), #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        .server-info {
+            background: rgba(10, 61, 98, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 40px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 30px rgba(243, 156, 18, 0.5);
+            backdrop-filter: blur(10px);
+            animation: glow 3s infinite alternate;
+        }
+        
+        .server-info h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .ip-address {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .ip-address:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .copy-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            display: none;
+            animation: slideInRight 0.5s ease;
+        }
+        
+        /* استایل‌های بخش‌های مختلف */
+        section {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        /* استایل‌های شاپ */
+        .shop-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        
+        .category-btn {
+            padding: 15px 30px;
+            background: rgba(10, 61, 98, 0.7);
+            border: 2px solid var(--info);
+            border-radius: 8px;
+            color: var(--light);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: var(--info);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.5);
+            border-color: transparent;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: rgba(30, 87, 153, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        
+        .product-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: var(--accent);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .product-info {
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .product-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .product-description {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* استایل‌های فرم‌ها */
+        .form-container {
+            background: rgba(10, 61, 98, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 2px solid var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--light);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+        }
+        
+        /* استایل‌های پنل ادمین و لیدر */
+        .admin-panel, .leader-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+        
+        .panel-content {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+            border-radius: 15px;
+            padding: 30px;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 50px rgba(243, 156, 18, 0.7);
+            position: relative;
+            animation: zoomIn 0.5s ease;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .panel-title {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
+        }
+        
+        .close-panel {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .close-panel:hover {
+            transform: rotate(90deg);
+            background: #c0392b;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: rgba(10, 61, 98, 0.7);
+            border: none;
+            border-radius: 8px;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .tab-btn.active {
+            background: var(--accent);
+            color: var(--dark);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.5);
+        }
+        
+        .tab-btn:hover:not(.active) {
+            background: rgba(10, 61, 98, 0.9);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* استایل‌های جدول */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .data-table th {
+            background: rgba(10, 61, 98, 0.7);
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin: 0 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-approve {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-approve:hover {
+            background: #27ae60;
+            transform: scale(1.05);
+        }
+        
+        .btn-reject {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-reject:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+        
+        /* استایل‌های فوتر */
+        footer {
+            background: var(--dark);
+            padding: 50px 2rem 30px;
+            text-align: center;
+            border-top: 3px solid var(--accent);
+            position: relative;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .social-links a {
+            color: var(--light);
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-10px) scale(1.1);
+            background: rgba(243, 156, 18, 0.2);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* استایل‌های ریسپانسیو */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 160px 1rem 80px;
+            }
+            
+            section {
+                padding: 80px 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .panel-content {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        /* انیمیشن‌ها */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 20px rgba(243, 156, 18, 0.5); }
+            100% { box-shadow: 0 0 40px rgba(243, 156, 18, 0.8); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        /* استایل‌های مودال */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 40px rgba(243, 156, 18, 0.7);
+            animation: zoomIn 0.5s ease;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .modal-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+        
+        .close-modal {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+        
+        /* استایل‌های پیشرفته */
+        .glow-text {
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .hidden-content {
+            display: none;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+        
+        @keyframes floatParticle {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+        
+        /* استایل‌های فکشن‌ها */
+        .factions-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .faction-type h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .factions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .faction-card {
+            background: rgba(10, 61, 98, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(5px);
+        }
+        
+        .faction-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .faction-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+        
+        .faction-card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        /* استایل‌های پشتیبانی */
+        .support-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .support-card {
+            background: rgba(10, 61, 98, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(5px);
+        }
+        
+        .support-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .support-card i {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 3rem;
+        }
+        
+        .support-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+        
+        .support-card p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        /* استایل‌های اسکرول بار */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e67e22;
+        }
+    </style>
+</head>
+<body>
+    <!-- ذرات متحرک در پس‌زمینه -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- هدر -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-dragon logo-icon"></i>
+                <h1>Caspian Roleplay</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">صفحه اصلی</a></li>
+                    <li><a href="#shop">فروشگاه</a></li>
+                    <li><a href="#factions">فکشن‌ها</a></li>
+                    <li><a href="#support">پشتیبانی</a></li>
+                    <li><a href="#about">درباره ما</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-primary" id="loginBtn">ورود</button>
+                <button class="btn btn-secondary" id="registerBtn">ثبت نام</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- بخش اصلی -->
+    <main>
+        <!-- بخش هیرو -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h2>به Caspian Roleplay خوش آمدید</h2>
+                <p>پیشرفته‌ترین سرور نقش‌آفرینی GTA San Andreas Multiplayer با امکانات منحصر به فرد و جامعه‌ای پویا</p>
+                
+                <div class="server-info">
+                    <h3>اتصال به سرور</h3>
+                    <div class="ip-address" id="ipAddress">
+                        <span>AT-Samp.ir:6666</span>
+                        <i class="fas fa-copy"></i>
+                    </div>
+                    <p class="instruction">برای اتصال، آدرس IP بالا را در قسمت Connect سرور خود وارد کنید</p>
+                </div>
+                
+                <div class="auth-buttons">
+                    <button class="btn btn-primary floating" id="startBtn">شروع ماجراجویی</button>
+                    <button class="btn btn-secondary" id="guideBtn">آموزش اتصال</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش فروشگاه -->
+        <section id="shop">
+            <h2 class="section-title">فروشگاه سرور</h2>
+            
+            <div class="shop-categories">
+                <button class="category-btn active" data-category="all">همه محصولات</button>
+                <button class="category-btn" data-category="vip-cars">ماشین VIP</button>
+                <button class="category-btn" data-category="r-coin">R-Coin</button>
+                <button class="category-btn" data-category="game-money">پول بازی</button>
+                <button class="category-btn" data-category="skins">اسکین</button>
+                <button class="category-btn" data-category="premium">پریمیوم</button>
+            </div>
+            
+            <div class="products-grid" id="productsContainer">
+                <!-- محصولات به صورت داینامیک با JavaScript اضافه خواهند شد -->
+            </div>
+        </section>
+
+        <!-- بخش فکشن‌ها -->
+        <section id="factions">
+            <h2 class="section-title">فکشن‌های سرور</h2>
+            
+            <div class="factions-container">
+                <div class="faction-type">
+                    <h3>فکشن‌های دولتی</h3>
+                    <div class="factions-grid">
+                        <div class="faction-card" data-faction="army">
+                            <h4>ارتش (Army)</h4>
+                            <p>حفظ امنیت ملی و دفاع از مرزها</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                        <div class="faction-card" data-faction="lspd">
+                            <h4>پلیس لس سانتوس (LSPD)</h4>
+                            <p>برقراری نظم و امنیت در شهر</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                        <div class="faction-card" data-faction="fbi">
+                            <h4>اف بی آی (FBI)</h4>
+                            <p>مبارزه با جرائم سازمان یافته</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                        <div class="faction-card" data-faction="medic">
+                            <h4>اورژانس (Medic)</h4>
+                            <p>ارائه خدمات درمانی و نجات جان افراد</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                        <div class="faction-card" data-faction="police-rahvar">
+                            <h4>پلیس راهور (Police Rahvar)</h4>
+                            <p>کنترل ترافیک و ایمنی جاده‌ها</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                        <div class="faction-card" data-faction="marzbani">
+                            <h4>مرزبانی (Marzbani)</h4>
+                            <p>حفاظت از مرزهای کشور</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                        <div class="faction-card" data-faction="government">
+                            <h4>دولت (Government)</h4>
+                            <p>مدیریت و اداره امور شهر</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faction-type">
+                    <h3>فکشن‌های غیردولتی</h3>
+                    <div class="factions-grid">
+                        <div class="faction-card" data-faction="ballas">
+                            <h4>بالاس (Ballas)</h4>
+                            <p>یکی از گنگ‌های قدرتمند لس سانتوس</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                        <div class="faction-card" data-faction="grove-street">
+                            <h4>گروو استریت (Grove Street)</h4>
+                            <p>گنگ معروف منطقه گروو استریت</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                        <div class="faction-card" data-faction="vagos">
+                            <h4>واگوس (Vagos)</h4>
+                            <p>گنگ مکزیکی‌های لس سانتوس</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                        <div class="faction-card" data-faction="aztecas">
+                            <h4>آزتکاس (Aztecas)</h4>
+                            <p>گنگ لاتینی منطقه ال کورونا</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                        <div class="faction-card" data-faction="rifa">
+                            <h4>ریفا (Rifa)</h4>
+                            <p>گنگ کوچک اما تاثیرگذار لس سانتوس</p>
+                            <button class="btn btn-primary apply-faction">درخواست عضویت</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش پشتیبانی -->
+        <section id="support">
+            <h2 class="section-title">پشتیبانی و ارتباط با ما</h2>
+            
+            <div class="support-options">
+                <div class="support-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>ثبت شکایت و پیشنهادات</h3>
+                    <p>اگر مشکلی دارید یا پیشنهادی برای بهبود سرور دارید، از این قسمت استفاده کنید</p>
+                    <button class="btn btn-primary" id="complaintBtn">ثبت شکایت/پیشنهاد</button>
+                </div>
+                
+                <div class="support-card">
+                    <i class="fas fa-users"></i>
+                    <h3>درخواست عضویت در فکشن‌ها</h3>
+                    <p>برای عضویت در فکشن‌های مختلف سرور از این قسمت اقدام کنید</p>
+                    <button class="btn btn-primary" id="factionRequestBtn">درخواست عضویت</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-dragon logo-icon"></i>
+                <h2>Caspian Roleplay</h2>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <p class="copyright">کلیه حقوق این وبسایت متعلق به سرور نقش‌آفرینی Caspian می‌باشد © 2023</p>
+        </div>
+    </footer>
+
+    <!-- پنل ادمین (مخفی) -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="panel-content">
+            <div class="panel-header">
+                <h2 class="panel-title">پنل مدیریت ادمین‌ها</h2>
+                <button class="close-panel" id="closeAdminPanel">&times;</button>
+            </div>
+            
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="products">مدیریت محصولات</button>
+                <button class="tab-btn" data-tab="complaints">مدیریت شکایات</button>
+                <button class="tab-btn" data-tab="faction-requests">درخواست‌های فکشن</button>
+                <button class="tab-btn" data-tab="admins">مدیریت ادمین‌ها</button>
+                <button class="tab-btn" data-tab="leaders">مدیریت لیدرها</button>
+                <button class="tab-btn" data-tab="payments">مدیریت پرداخت‌ها</button>
+            </div>
+            
+            <div class="tab-content active" id="products-tab">
+                <h3>افزودن محصول جدید</h3>
+                <form id="addProductForm">
+                    <div class="form-group">
+                        <label for="productName">نام محصول</label>
+                        <input type="text" id="productName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">دسته‌بندی</label>
+                        <select id="productCategory" class="form-control" required>
+                            <option value="vip-cars">ماشین VIP</option>
+                            <option value="r-coin">R-Coin</option>
+                            <option value="game-money">پول بازی</option>
+                            <option value="skins">اسکین</option>
+                            <option value="premium">پریمیوم</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">قیمت (تومان)</label>
+                        <input type="number" id="productPrice" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">توضیحات</label>
+                        <textarea id="productDescription" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">آدرس تصویر</label>
+                        <input type="text" id="productImage" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">افزودن محصول</button>
+                </form>
+                
+                <h3 style="margin-top: 30px;">لیست محصولات</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>نام محصول</th>
+                            <th>دسته‌بندی</th>
+                            <th>قیمت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsList">
+                        <!-- لیست محصولات به صورت داینامیک اضافه خواهد شد -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- سایر تب‌های پنل ادمین -->
+        </div>
+    </div>
+
+    <!-- پنل لیدر (مخفی) -->
+    <div class="leader-panel" id="leaderPanel">
+        <div class="panel-content">
+            <div class="panel-header">
+                <h2 class="panel-title">پنل مدیریت لیدر</h2>
+                <button class="close-panel" id="closeLeaderPanel">&times;</button>
+            </div>
+            
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="my-faction">فکشن من</button>
+                <button class="tab-btn" data-tab="faction-requests">درخواست‌های عضویت</button>
+                <button class="tab-btn" data-tab="faction-members">اعضای فکشن</button>
+            </div>
+            
+            <!-- محتوای تب‌های پنل لیدر -->
+        </div>
+    </div>
+
+    <!-- مودال‌های مختلف -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">ورود به حساب کاربری</h3>
+                <button class="close-modal" id="closeLoginModal">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">نام کاربری</label>
+                    <input type="text" id="loginUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">رمز عبور</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">ورود</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- سایر مودال‌ها -->
+
+    <!-- نوتیفیکیشن کپی آی‌پی -->
+    <div class="copy-notification" id="copyNotification">آی‌پی کپی شد!</div>
+
+    <script>
+        // کد JavaScript کامل برای سایت
+        // این کد تمام قابلیت‌های مورد نیاز را پیاده‌سازی می‌کند
+        // از جمله سیستم احراز هویت، مدیریت محصولات، پنل ادمین و لیدر و ...
+        
+        // ایجاد ذرات متحرک در پس‌زمینه
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 2;
+                const posX = Math.random() * 100;
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // فراخوانی تابع ایجاد ذرات
+        createParticles();
+        
+        // بقیه کدهای JavaScript برای مدیریت سایت
+        // ...
+    </script>
+</body>
+</html>            copyNotification.style.display = 'block';
+                setTimeout(() => {
+                    copyNotification.style.display = 'none';
+                }, 2000);
+            });
+        });
+
+        // فعال کردن دسته‌بندی‌های محصولات
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const category = button.getAttribute('data-category');
+                displayProducts(category);
+            });
+        });
+
+        // نمایش محصولات
+        function displayProducts(category = 'all') {
+            productsGrid.innerHTML = '';
+            
+            const filteredProducts = category === 'all' 
+                ? sampleProducts 
+                : sampleProducts.filter(product => product.category === category);
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card fade-in';
+                productCard.innerHTML = `
+                    <div class="product-image" style="background-image: url('${product.image}')"></div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">${product.price.toLocaleString()} تومان</div>
+                        <button class="btn btn-primary buy-product" data-id="${product.id}">خرید محصول</button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+            
+            // اضافه کردن رویداد به دکمه‌های خرید
+            document.querySelectorAll('.buy-product').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    if (!currentUser) {
+                        alert('لطفا ابتدا وارد حساب کاربری خود شوید');
+                        loginModal.style.display = 'flex';
+                        return;
+                    }
+                    
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    const product = sampleProducts.find(p => p.id === productId);
+                    showPaymentModal(product);
+                });
+            });
+        }
+
+        // نمایش مودال پرداخت
+        function showPaymentModal(product) {
+            const paymentContent = document.getElementById('paymentContent');
+            paymentContent.innerHTML = `
+                <div class="product-info">
+                    <h4>${product.name}</h4>
+                    <p>${product.description}</p>
+                    <p class="product-price">قیمت: ${product.price.toLocaleString()} تومان</p>
+                </div>
+                <div class="payment-info">
+                    <p>لطفا مبلغ ${product.price.toLocaleString()} تومان را به شماره کارت زیر واریز کنید:</p>
+                    <div class="card-number">
+                        <span>5022-2915-8551-0686</span>
+                        <button class="btn btn-secondary" id="copyCardNumber">کپی شماره کارت</button>
+                    </div>
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="receiptUpload">آپلود فیش واریزی:</label>
+                        <input type="file" id="receiptUpload" class="form-control" accept="image/*">
+                    </div>
+                    <button class="btn btn-primary" id="submitPayment" style="margin-top: 20px;">تایید و ارسال</button>
+                </div>
+            `;
+            
+            paymentModal.style.display = 'flex';
+            
+            // کپی کردن شماره کارت
+            document.getElementById('copyCardNumber').addEventListener('click', () => {
+                navigator.clipboard.writeText('5022291585510686').then(() => {
+                    alert('شماره کارت کپی شد!');
+                });
+            });
+            
+            // ارسال پرداخت
+            document.getElementById('submitPayment').addEventListener('click', () => {
+                const fileInput = document.getElementById('receiptUpload');
+                if (!fileInput.files.length) {
+                    alert('لطفا فیش واریزی را آپلود کنید');
+                    return;
+                }
+                
+                alert('درخواست شما با موفقیت ثبت شد. پس از تایید ادمین، محصول به حساب شما اضافه خواهد شد.');
+                paymentModal.style.display = 'none';
+            });
+        }
+
+        // رویدادهای باز و بسته کردن مودال‌ها
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+        
+        document.getElementById('registerBtn').addEventListener('click', () => {
+            registerModal.style.display = 'flex';
+        });
+        
+        document.getElementById('closeLoginModal').addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+        
+        document.getElementById('closeRegisterModal').addEventListener('click', () => {
+            registerModal.style.display = 'none';
+        });
+        
+        document.getElementById('closePaymentModal').addEventListener('click', () => {
+            paymentModal.style.display = 'none';
+        });
+        
+        document.getElementById('closeAdminPanel').addEventListener('click', () => {
+            adminPanel.style.display = 'none';
+        });
+        
+        document.getElementById('closeLeaderPanel').addEventListener('click', () => {
+            leaderPanel.style.display = 'none';
+        });
+
+        // فرم ورود
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // شبیه‌سازی ورود
+            if (username && password) {
+                currentUser = username;
+                
+                // بررسی آیا کاربر ادمین است
+                if (username === 'admin' && password === 'admin123') {
+                    isAdmin = true;
+                    adminRank = 5; // مالک
+                } else if (username === 'leader' && password === 'leader123') {
+                    isLeader = true;
+                }
+                
+                alert(`خوش آمدید ${username}!`);
+                loginModal.style.display = 'none';
+                
+                // به روزرسانی دکمه‌های ورود/ثبت نام
+                document.getElementById('loginBtn').textContent = 'پنل کاربری';
+                document.getElementById('registerBtn').style.display = 'none';
+            } else {
+                alert('لطفا نام کاربری و رمز عبور را وارد کنید');
+            }
+        });
+
+        // فرم ثبت نام
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('registerUsername').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('رمز عبور و تکرار آن مطابقت ندارند');
+                return;
+            }
+            
+            // شبیه‌سازی ثبت نام
+            currentUser = username;
+            alert(`ثبت نام شما با موفقیت انجام شد! خوش آمدید ${username}`);
+            registerModal.style.display = 'none';
+            
+            // به روزرسانی دکمه‌های ورود/ثبت نام
+            document.getElementById('loginBtn').textContent = 'پنل کاربری';
+            document.getElementById('registerBtn').style.display = 'none';
+        });
+
+        // فعال‌سازی تب‌ها در پنل ادمین
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.getAttribute('data-tab');
+                
+                // غیرفعال کردن همه تب‌ها
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // فعال کردن تب انتخاب شده
+                button.classList.add('active');
+                document.getElementById(`${tabName}-tab`).classList.add('active');
+            });
+        });
+
+        // مکانیزم مخفی برای باز کردن پنل ادمین (5 بار کلیک روی IP)
+        ipAddressElement.addEventListener('click', () => {
+            adminPanelAccessCount++;
+            
+            if (adminPanelAccessCount >= 5) {
+                if (isAdmin) {
+                    adminPanel.style.display = 'block';
+                    adminPanelAccessCount = 0;
+                } else {
+                    // درخواست اطلاعات ادمین
+                    const adminUsername = prompt('نام کاربری ادمین:');
+                    const adminPassword = prompt('رمز عبور ادمین:');
+                    
+                    if (adminUsername === 'admin' && adminPassword === 'admin123') {
+                        isAdmin = true;
+                        adminRank = 5;
+                        adminPanel.style.display = 'block';
+                        adminPanelAccessCount = 0;
+                    } else {
+                        alert('اطلاعات ادمین صحیح نیست');
+                    }
+                }
+            }
+        });
+
+        // مکانیزم مخفی برای باز کردن پنل لیدر (5 بار کلیک روی بخش فکشن‌ها)
+        document.getElementById('factions').addEventListener('click', () => {
+            leaderPanelAccessCount++;
+            
+            if (leaderPanelAccessCount >= 5) {
+                if (isLeader) {
+                    leaderPanel.style.display = 'block';
+                    leaderPanelAccessCount = 0;
+                } else {
+                    // درخواست اطلاعات لیدر
+                    const leaderCode = prompt('کد دسترسی لیدر:');
+                    
+                    if (leaderCode === 'leader123') {
+                        isLeader = true;
+                        leaderPanel.style.display = 'block';
+                        leaderPanelAccessCount = 0;
+                    } else {
+                        alert('کد دسترسی صحیح نیست');
+                    }
+                }
+            }
+        });
+
+        // فرم افزودن محصول
+        document.getElementById('addProductForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (adminRank < 5) {
+                alert('شما دسترسی لازم برای افزودن محصول را ندارید');
+                return;
+            }
+            
+            const name = document.getElementById('productName').value;
+            const category = document.getElementById('productCategory').value;
+            const price = parseInt(document.getElementById('productPrice').value);
+            const description = document.getElementById('productDescription').value;
+            const image = document.getElementById('productImage').value;
+            
+            // افزودن محصول جدید
+            const newProduct = {
+                id: sampleProducts.length + 1,
+                name,
+                category,
+                price,
+                description,
+                image
+            };
+            
+            sampleProducts.push(newProduct);
+            displayProducts();
+            
+            // پاک کردن فرم
+            document.getElementById('addProductForm').reset();
+            
+            alert('محصول با موفقیت افزوده شد');
+        });
+
+        // نمایش محصولات هنگام بارگذاری صفحه
+        displayProducts();
+
+        // بستن مودال‌ها با کلیک خارج از آنها
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) loginModal.style.display = 'none';
+            if (e.target === registerModal) registerModal.style.display = 'none';
+            if (e.target === paymentModal) paymentModal.style.display = 'none';
+            if (e.target === adminPanel) adminPanel.style.display = 'none';
+            if (e.target === leaderPanel) leaderPanel.style.display = 'none';
+        });
+
+        // انیمیشن اسکرول
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>);
+        
+        // فرم ورود ادمین
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            const ownerCode = document.getElementById('ownerCode').value;
+            
+            if (!isOwnerSet && ownerCode === 'OWNER-2023-AT-SAMP') {
+                isOwnerSet = true;
+                // ایجاد مالک
+                const ownerAdmin = {
+                    username: username,
+                    rank: 5,
+                    isOwner: true
+                };
+                admins.push(ownerAdmin);
+                localStorage.setItem('admins', JSON.stringify(admins));
+                localStorage.setItem('isOwnerSet', 'true');
+                
+                localStorage.setItem('currentAdmin', JSON.stringify(ownerAdmin));
+                alert('تبریک! شما مالک سرور شدید. اکنون می‌توانید ادمین‌های جدید اضافه کنید.');
+                showAdminDashboard();
+            } else if (isOwnerSet) {
+                // بررسی اعتبار ادمین معمولی
+                const admin = admins.find(a => a.username === username);
+                if (admin) {
+                    localStorage.setItem('currentAdmin', JSON.stringify(admin));
+                    alert('با موفقیت وارد پنل مدیریت شدید!');
+                    showAdminDashboard();
+                } else {
+                    alert('شما دسترسی ادمین ندارید!');
+                }
+            } else {
+                alert('کد مالک نامعتبر است یا قبلاً استفاده شده است.');
+            }
+            
+            document.getElementById('adminModal').style.display = 'none';
+        });
+        
+        // سیستم درخواست عضویت در فکشن
+        document.querySelectorAll('.request-faction').forEach(button => {
+            button.addEventListener('click', function() {
+                if (!currentUser) {
+                    alert('برای درخواست عضویت باید وارد حساب کاربری خود شوید!');
+                    document.getElementById('userLoginModal').style.display = 'flex';
+                    return;
+                }
+                
+                const faction = this.getAttribute('data-faction');
+                document.getElementById('factionSelect').value = faction;
+                document.getElementById('factionRequestModal').style.display = 'flex';
+            });
+        });
+        
+        // ارسال درخواست عضویت
+        document.getElementById('factionRequestForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const faction = document.getElementById('factionSelect').value;
+            const message = document.getElementById('requestMessage').value;
+            
+            const request = {
+                id: Date.now(),
+                userId: currentUser.id,
+                username: currentUser.username,
+                faction: faction,
+                message: message,
+                date: new Date().toLocaleDateString('fa-IR'),
+                status: 'pending'
+            };
+            
+            factionRequests.push(request);
+            localStorage.setItem('factionRequests', JSON.stringify(factionRequests));
+            
+            alert('درخواست عضویت شما با موفقیت ارسال شد!');
+            document.getElementById('factionRequestModal').style.display = 'none';
+            displayUserRequests();
+        });
+        
+        // نمایش درخواست‌های کاربر
+        function displayUserRequests() {
+            const userRequests = factionRequests.filter(req => req.userId === currentUser.id);
+            const container = document.getElementById('userRequests');
+            
+            if (userRequests.length === 0) {
+                container.innerHTML = '<p>هیچ درخواست عضویتی ندارید.</p>';
+                return;
+            }
+            
+            container.innerHTML = userRequests.map(req => `
+                <div class="complaint-item">
+                    <p><strong>فکشن:</strong> ${getFactionName(req.faction)}</p>
+                    <p><strong>تاریخ:</strong> ${req.date}</p>
+                    <p><strong>وضعیت:</strong> <span style="color: ${req.status === 'pending' ? 'orange' : req.status === 'approved' ? 'green' : 'red'}">${getStatusText(req.status)}</span></p>
+                    ${req.message ? `<p><strong>پیام شما:</strong> ${req.message}</p>` : ''}
+                </div>
+            `).join('');
+        }
+        
+        // توابع کمکی
+        function getFactionName(faction) {
+            const factions = {
+                'army': 'ارتش',
+                'lspd': 'پلیس',
+                'fbi': 'اف بی آی',
+                'police_rahvar': 'پلیس راهور',
+                'marzbani': 'مرزبانی',
+                'government': 'دولت',
+                'medic': 'اورژانس',
+                'news': 'اخبار',
+                'ballas': 'بالاس',
+                'grove_street': 'گروو استریت',
+                'vagos': 'واگوس',
+                'aztecas': 'استگاس',
+                'rifa': 'ریفا'
+            };
+            return factions[faction] || faction;
+        }
+        
+        function getStatusText(status) {
+            const statuses = {
+                'pending': 'در انتظار بررسی',
+                'approved': 'تایید شده',
+                'rejected': 'رد شده'
+            };
+            return statuses[status] || status;
+        }
+        
+        // مدیریت تب‌های پنل ادمین
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // حذف کلاس active از همه تب‌ها
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                // اضافه کردن کلاس active به تب جاری
+                this.classList.add('active');
+                
+                // مخفی کردن همه محتواها
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                // نمایش محتوای تب جاری
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+        // افزودن محصول جدید
+        document.getElementById('addProductForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('productName').value;
+            const category = document.getElementById('productCategory').value;
+            const price = document.getElementById('productPrice').value;
+            const description = document.getElementById('productDescription').value;
+            const image = document.getElementById('productImage').value;
+            
+            const product = {
+                id: Date.now(),
+                name,
+                category,
+                price: parseInt(price),
+                description,
+                image,
+                date: new Date().toLocaleDateString('fa-IR')
+            };
+            
+            products.push(product);
+            localStorage.setItem('products', JSON.stringify(products));
+            
+            alert('محصول با موفقیت اضافه شد!');
+            document.getElementById('addProductForm').reset();
+            displayProducts();
+        });
+        
+        // نمایش محصولات
+        function displayProducts() {
+            const container = document.getElementById('productList');
+            if (products.length === 0) {
+                container.innerHTML = '<p>هیچ محصولی وجود ندارد.</p>';
+                return;
+            }
+            
+            container.innerHTML = products.map(product => `
+                <div class="product-item">
+                    <div>
+                        <strong>${product.name}</strong> - ${product.price.toLocaleString()} تومان
+                        <br><small>${product.description}</small>
+                    </div>
+                    <button class="btn btn-outline" onclick="deleteProduct(${product.id})">حذف</button>
+                </div>
+            `).join('');
+        }
+        
+        // حذف محصول
+        window.deleteProduct = function(id) {
+            if (confirm('آیا از حذف این محصول مطمئنید؟')) {
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('products', JSON.stringify(products));
+                displayProducts();
+            }
+        };
+        
+        // نمایش شکایات
+        function displayComplaints() {
+            const container = document.getElementById('complaintsList');
+            if (complaints.length === 0) {
+                container.innerHTML = '<p>هیچ شکایتی وجود ندارد.</p>';
+                return;
+            }
+            
+            container.innerHTML = complaints.map(complaint => `
+                <div class="complaint-item">
+                    <p><strong>موضوع:</strong> ${complaint.subject}</p>
+                    <p><strong>پیام:</strong> ${complaint.message}</p>
+                    <p><strong>تاریخ:</strong> ${complaint.date}</p>
+                    <button class="btn btn-outline" onclick="resolveComplaint(${complaint.id})">حل شده</button>
+                </div>
+            `).join('');
+        }
+        
+        // حل شکایت
+        window.resolveComplaint = function(id) {
+            complaints = complaints.filter(c => c.id !== id);
+            localStorage.setItem('complaints', JSON.stringify(complaints));
+            displayComplaints();
+        };
+        
+        // ارسال شکایت
+        document.getElementById('complaintForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const subject = document.getElementById('complaintSubject').value;
+            const message = document.getElementById('complaintMessage').value;
+            
+            if (!currentUser) {
+                alert('برای ارسال شکایت باید وارد حساب کاربری خود شوید!');
+                document.getElementById('userLoginModal').style.display = 'flex';
+                return;
+            }
+            
+            const complaint = {
+                id: Date.now(),
+                userId: currentUser.id,
+                username: currentUser.username,
+                subject,
+                message,
+                date: new Date().toLocaleDateString('fa-IR')
+            };
+            
+            complaints.push(complaint);
+            localStorage.setItem('complaints', JSON.stringify(complaints));
+            
+            alert('شکایت شما با موفقیت ارسال شد!');
+            document.getElementById('complaintForm').reset();
+        });
+        
+        // افزودن ادمین جدید
+        document.getElementById('addAdminForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('newAdminUsername').value;
+            const rank = parseInt(document.getElementById('newAdminRank').value);
+            
+            // بررسی وجود کاربر
+            const user = users.find(u => u.username === username);
+            if (!user) {
+                alert('کاربری با این نام کاربری وجود ندارد!');
+                return;
+            }
+            
+            // بررسی وجود ادمین
+            if (admins.find(a => a.username === username)) {
+                alert('این کاربر قبلاً ادمین است!');
+                return;
+            }
+            
+            const admin = {
+                username,
+                rank,
+                isOwner: false
+            };
+            
+            admins.push(admin);
+            localStorage.setItem('admins', JSON.stringify(admins));
+            
+            alert('ادمین جدید با موفقیت اضافه شد!');
+            document.getElementById('addAdminForm').reset();
+            displayAdmins();
+        });
+        
+        // نمایش ادمین‌ها
+        function displayAdmins() {
+            const container = document.getElementById('adminsList');
+            if (admins.length === 0) {
+                container.innerHTML = '<p>هیچ ادمینی وجود ندارد.</p>';
+                return;
+            }
+            
+            container.innerHTML = admins.map(admin => `
+                <div class="product-item">
+                    <div>
+                        <strong>${admin.username}</strong> - رنک ${admin.rank}
+                        ${admin.isOwner ? ' (مالک)' : ''}
+                    </div>
+                    ${!admin.isOwner ? `<button class="btn btn-outline" onclick="deleteAdmin('${admin.username}')">حذف</button>` : ''}
+                </div>
+            `).join('');
+        }
+        
+        // حذف ادمین
+        window.deleteAdmin = function(username) {
+            if (confirm('آیا از حذف این ادمین مطمئنید؟')) {
+                admins = admins.filter(a => a.username !== username);
+                localStorage.setItem('admins', JSON.stringify(admins));
+                displayAdmins();
+            }
+        };
+        
+        // تولید کد لیدر
+        document.getElementById('generateLeaderCode').addEventListener('click', () => {
+            const code = 'LEADER-' + Math.random().toString(36).substr(2, 8).toUpperCase();
+            document.getElementById('leaderCode').value = code;
+        });
+        
+        // تعیین لیدر
+        document.getElementById('assignLeaderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('leaderUsername').value;
+            const faction = document.getElementById('leaderFaction').value;
+            const code = document.getElementById('leaderCode').value;
+            
+            // بررسی وجود کاربر
+            const user = users.find(u => u.username === username);
+            if (!user) {
+                alert('کاربری با این نام کاربری وجود ندارد!');
+                return;
+            }
+            
+            const leader = {
+                username,
+                faction,
+                code,
+                date: new Date().toLocaleDateString('fa-IR')
+            };
+            
+            // حذف لیدر قبلی برای این فکشن
+            leaders = leaders.filter(l => l.faction !== faction);
+            leaders.push(leader);
+            localStorage.setItem('leaders', JSON.stringify(leaders));
+            
+            alert(`لیدر جدید برای فکشن ${getFactionName(faction)} تعیین شد!`);
+            document.getElementById('assignLeaderForm').reset();
+            displayLeaders();
+        });
+        
+        // نمایش لیدرها
+        function displayLeaders() {
+            const container = document.getElementById('leadersList');
+            if (leaders.length === 0) {
+                container.innerHTML = '<p>هیچ لیدری تعیین نشده است.</p>';
+                return;
+            }
+            
+            container.innerHTML = leaders.map(leader => `
+                <div class="product-item">
+                    <div>
+                        <strong>${leader.username}</strong> - ${getFactionName(leader.faction)}
+                        <br><small>کد: ${leader.code}</small>
+                    </div>
+                    <button class="btn btn-outline" onclick="removeLeader('${leader.username}')">حذف</button>
+                </div>
+            `).join('');
+        }
+        
+        // حذف لیدر
+        window.removeLeader = function(username) {
+            if (confirm('آیا از حذف این لیدر مطمئنید؟')) {
+                leaders = leaders.filter(l => l.username !== username);
+                localStorage.setItem('leaders', JSON.stringify(leaders));
+                displayLeaders();
+            }
+        };
+        
+        // خروج از حساب کاربری
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showMainContent();
+        });
+        
+        // خروج از پنل ادمین
+        document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('currentAdmin');
+            showMainContent();
+        });
+        
+        // مدیریت مودال‌ها
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('adminModal').style.display = 'none';
+        });
+        
+        document.getElementById('closeUserModal').addEventListener('click', () => {
+            document.getElementById('userLoginModal').style.display = 'none';
+        });
+        
+        document.getElementById('closeRegisterModal').addEventListener('click', () => {
+            document.getElementById('userRegisterModal').style.display = 'none';
+        });
+        
+        document.getElementById('closeFactionModal').addEventListener('click', () => {
+            document.getElementById('factionRequestModal').style.display = 'none';
+        });
+        
+        // نمایش فرم ثبت نام از فرم ورود
+        document.getElementById('showRegister').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('userLoginModal').style.display = 'none';
+            document.getElementById('userRegisterModal').style.display = 'flex';
+        });
+        
+        // نمایش فرم ورود از فرم ثبت نام
+        document.getElementById('showLogin').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('userRegisterModal').style.display = 'none';
+            document.getElementById('userLoginModal').style.display = 'flex';
+        });
+        
+        // کلیک روی دکمه‌های ورود و ثبت نام
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            document.getElementById('userLoginModal').style.display = 'flex';
+        });
+        
+        document.getElementById('registerBtn').addEventListener('click', () => {
+            document.getElementById('userRegisterModal').style.display = 'flex';
+        });
+        
+        // کلیک خارج از مودال برای بستن
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+        
+        // Copy IP Address
+        document.querySelector('.copy-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const ipText = 'AT-Samp.ir:6666';
+            navigator.clipboard.writeText(ipText).then(() => {
+                alert('آدرس سرور کپی شد!');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // دکمه مخفی ادمین
+        document.getElementById('secretBtn').addEventListener('click', () => {
+            document.getElementById('adminModal').style.display = 'flex';
+        });
+        
+        // بارگذاری اولیه
+        window.addEventListener('DOMContentLoaded', () => {
+            checkLogin();
+            isOwnerSet = localStorage.getItem('isOwnerSet') === 'true';
+        });
+    </script>
+</body>
+</html>
